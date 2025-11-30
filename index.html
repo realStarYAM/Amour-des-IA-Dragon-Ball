@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amour des IA Dragon Ball 💘🤖🐉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --neon-pink: #ff2d95;
+            --neon-blue: #00d4ff;
+            --neon-purple: #b829dd;
+            --neon-orange: #ff6b35;
+            --dark-bg: #0a0a1a;
+            --card-bg: #1a1a2e;
+            --card-hover: #252545;
+            --text-light: #ffffff;
+            --text-muted: #a0a0c0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a0a2e 50%, #0a1a2e 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUND ANIMATION ===== */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            animation: float 15s infinite linear;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== SCREENS ===== */
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== WELCOME SCREEN ===== */
+        .welcome-screen {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 50px rgba(255, 45, 149, 0.5);
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px var(--neon-pink)); }
+            to { filter: drop-shadow(0 0 40px var(--neon-blue)); }
+        }
+
+        .intro-text {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .intro-text span {
+            color: var(--neon-pink);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 45, 149, 0.4),
+                        0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 45, 149, 0.6),
+                        0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* ===== PROFILE SCREEN ===== */
+        .profile-screen {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--neon-blue);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--neon-pink);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--card-bg);
+            border: 2px solid var(--neon-purple);
+            border-radius: 15px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 45, 149, 0.3);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--card-bg);
+            border: 2px solid var(--neon-purple);
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .form-select option {
+            background: var(--dark-bg);
+            padding: 10px;
+        }
+
+        /* ===== XP BAR ===== */
+        .xp-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .xp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .level-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--neon-orange);
+            background: rgba(255, 107, 53, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--neon-orange);
+        }
+
+        .xp-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .xp-bar-bg {
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .xp-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--neon-purple));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .xp-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .level-title {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: var(--neon-purple);
+        }
+
+        /* ===== CHARACTER GRID ===== */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        /* ===== CHARACTER CARDS ===== */
+        .character-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .character-card:hover:not(.locked) {
+            transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
+            border-color: var(--neon-pink);
+            box-shadow: 0 20px 50px rgba(255, 45, 149, 0.3),
+                        0 10px 30px rgba(0, 0, 0, 0.5),
+                        inset 0 0 20px rgba(255, 45, 149, 0.1);
+        }
+
+        .character-card.locked {
+            opacity: 0.5;
+            filter: grayscale(80%);
+            cursor: not-allowed;
+        }
+
+        .character-card.locked::after {
+            content: '🔒 Niveau ' attr(data-required-level) ' requis';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .card-avatar {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 15px rgba(255, 45, 149, 0.5));
+        }
+
+        .card-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+        }
+
+        .card-description {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            font-size: 1.2rem;
+            width: 30px;
+        }
+
+        .stat-bar-bg {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .stat-bar-fill.romance {
+            background: linear-gradient(90deg, #ff6b9d, #ff2d95);
+        }
+
+        .stat-bar-fill.humor {
+            background: linear-gradient(90deg, #ffd93d, #ff9500);
+        }
+
+        .stat-bar-fill.intelligence {
+            background: linear-gradient(90deg, #6bcfff, #0066ff);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            width: 35px;
+            text-align: right;
+            color: var(--text-muted);
+        }
+
+        /* ===== QUIZ SCREEN ===== */
+        .quiz-screen {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-character {
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .progress-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .progress-dot.done {
+            background: var(--neon-blue);
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .answers-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .answer-btn {
+            padding: 20px 25px;
+            font-size: 1.1rem;
+            font-family: 'Rajdhani', sans-serif;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .answer-btn:hover {
+            background: rgba(255, 45, 149, 0.2);
+            border-color: var(--neon-pink);
+            transform: translateX(10px);
+        }
+
+        /* ===== RESULT SCREEN ===== */
+        .result-screen {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                        0 0 50px rgba(255, 45, 149, 0.2);
+            animation: resultPop 0.6s ease;
+        }
+
+        @keyframes resultPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-avatars {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .result-names {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        .result-score {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            color: var(--neon-orange);
+            margin-bottom: 20px;
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .xp-gain {
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+        }
+
+        .unlock-notification {
+            background: linear-gradient(45deg, rgba(255, 45, 149, 0.3), rgba(184, 41, 221, 0.3));
+            border: 2px solid var(--neon-pink);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 45, 149, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 45, 149, 0.6); }
+        }
+
+        .result-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* ===== HISTORY SCREEN ===== */
+        .history-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            transform: translateX(10px);
+            border-left: 3px solid var(--neon-pink);
+        }
+
+        .history-avatars {
+            font-size: 2rem;
+        }
+
+        .history-names {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+
+        .history-score {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--neon-pink);
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--neon-purple);
+            border-color: var(--neon-purple);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .main-title {
+                font-size: 1.8rem;
+            }
+
+            .character-card {
+                padding: 20px;
+            }
+
+            .card-avatar {
+                font-size: 3rem;
+            }
+
+            .result-score {
+                font-size: 3rem;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== BACKGROUND PARTICLES ===== -->
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="container">
+        <!-- ===== WELCOME SCREEN ===== -->
+        <div class="screen active" id="welcome-screen">
+            <div class="welcome-screen">
+                <h1 class="main-title">Amour des IA Dragon Ball 💘🤖🐉</h1>
+                <p class="intro-text">
+                    ✨ Bienvenue dans le simulateur d'amour ultime ! ✨<br><br>
+                    Découvre avec quelle <span>IA célèbre</span> ou quel <span>personnage Dragon Ball version IA</span> tu es le plus compatible en amour ! 💕<br><br>
+                    Réponds aux questions, cumule de l'XP, débloque de nouveaux personnages et trouve ton âme sœur digitale ! 🔥
+                </p>
+                <button class="btn btn-primary" onclick="showScreen('profile-screen')">
+                    🚀 Commencer l'aventure !
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== PROFILE SCREEN ===== -->
+        <div class="screen" id="profile-screen">
+            <div class="profile-screen">
+                <h2 class="section-title">👤 Crée ton profil 💘</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">✨ Ton prénom :</label>
+                    <input type="text" class="form-input" id="player-name" placeholder="Entre ton prénom ici..." maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">😊 Ton humeur actuelle :</label>
+                    <select class="form-select" id="player-mood">
+                        <option value="romantic">😍 Romantique</option>
+                        <option value="tired">😴 Fatigué(e)</option>
+                        <option value="energetic">🤣 Énergique</option>
+                        <option value="angry">😡 VNR</option>
+                        <option value="calm">🧊 Calme</option>
+                        <option value="curious">🤔 Curieux(se)</option>
+                        <option value="dreamy">🌙 Rêveur(se)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">💫 Ton style préféré :</label>
+                    <select class="form-select" id="player-style">
+                        <option value="serious">💻 IA Sérieuse</option>
+                        <option value="funny">😂 IA Rigolote</option>
+                        <option value="saiyan">🐉 Saiyan(e) Romantique</option>
+                        <option value="genius">🧠 Génie stratège</option>
+                    </select>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="validateProfile()">
+                        ❤️ Valider mon profil
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MAIN GAME SCREEN ===== -->
+        <div class="screen" id="game-screen">
+            <h2 class="section-title">💘 Choisis ton crush IA ! 🤖🐉</h2>
+            
+            <!-- XP Bar -->
+            <div class="xp-container">
+                <div class="xp-header">
+                    <span class="level-badge" id="level-badge">Niveau 1</span>
+                    <span class="xp-text"><span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP</span>
+                </div>
+                <div class="xp-bar-bg">
+                    <div class="xp-bar-fill" id="xp-bar" style="width: 0%"></div>
+                </div>
+                <div class="level-title" id="level-title">🤓 Apprenti du Love</div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-bar">
+                <button class="nav-btn active" onclick="filterCharacters('all')">🌟 Tous</button>
+                <button class="nav-btn" onclick="filterCharacters('ia')">🤖 IA Réelles</button>
+                <button class="nav-btn" onclick="filterCharacters('dbz')">🐉 DBZ IA</button>
+                <button class="nav-btn" onclick="showScreen('history-screen')">📜 Historique</button>
+            </div>
+
+            <!-- Characters Grid -->
+            <div class="characters-grid" id="characters-grid"></div>
+        </div>
+
+        <!-- ===== QUIZ SCREEN ===== -->
+        <div class="screen" id="quiz-screen">
+            <div class="quiz-screen">
+                <div class="quiz-header">
+                    <div class="quiz-character" id="quiz-character-avatar"></div>
+                    <h2 class="section-title" id="quiz-title">Compatibilité avec...</h2>
+                </div>
+                
+                <div class="quiz-progress" id="quiz-progress"></div>
+                
+                <div class="question-card">
+                    <p class="question-text" id="question-text"></p>
+                    <div class="answers-container" id="answers-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== RESULT SCREEN ===== -->
+        <div class="screen" id="result-screen">
+            <div class="result-screen">
+                <div class="result-card">
+                    <div class="result-avatars" id="result-avatars"></div>
+                    <div class="result-names" id="result-names"></div>
+                    <div class="result-score" id="result-score"></div>
+                    <div class="result-title" id="result-title"></div>
+                    <p class="result-message" id="result-message"></p>
+                    <div class="xp-gain" id="xp-gain"></div>
+                    <div id="unlock-container"></div>
+                </div>
+
+                <div class="result-buttons">
+                    <button class="btn btn-secondary" onclick="showScreen('game-screen')">
+                        🔙 Retour aux personnages
+                    </button>
+                    <button class="btn btn-primary" onclick="retryQuiz()">
+                        🔄 Retester
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HISTORY SCREEN ===== -->
+        <div class="screen" id="history-screen">
+            <h2 class="section-title">📜 Historique des matchs 💕</h2>
+            
+            <div class="nav-bar">
+                <button class="nav-btn" onclick="showScreen('game-screen')">🔙 Retour</button>
+            </div>
+            
+            <div class="history-list" id="history-list">
+                <p style="text-align: center; color: var(--text-muted);">Aucun match pour l'instant ! 💔</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GAME DATA =====
+        
+        // Player data
+        let player = {
+            name: '',
+            mood: 'romantic',
+            style: 'serious',
+            xp: 0,
+            level: 1,
+            history: []
+        };
+
+        // Level system
+        const levels = [
+            { level: 1, xpRequired: 0, title: '🤓 Apprenti du Love' },
+            { level: 2, xpRequired: 100, title: '💛 Cœur Super Saiyan' },
+            { level: 3, xpRequired: 250, title: '💙 Chercheur d\'Amour' },
+            { level: 4, xpRequired: 450, title: '💜 Maître des Sentiments' },
+            { level: 5, xpRequired: 700, title: '❤️ Champion du Cœur' },
+            { level: 6, xpRequired: 1000, title: '🧡 Légende Romantique' },
+            { level: 7, xpRequired: 1400, title: '💗 Super Saiyan God du Love' },
+            { level: 8, xpRequired: 1900, title: '💖 Ultra Instinct Amoureux' },
+            { level: 9, xpRequired: 2500, title: '💘 Dieu de l\'Amour Suprême' },
+            { level: 10, xpRequired: 3200, title: '💫 Zeno du Love Absolu' }
+        ];
+
+        // Characters data
+        const characters = [
+            // Real AIs
+            { id: 'chatgpt', name: 'ChatGPT 💬', avatar: '🤖💬', type: 'ia', requiredLevel: 1,
+              description: 'L\'IA bavarde qui a toujours une réponse... parfois trop longue !',
+              stats: { romance: 75, humor: 70, intelligence: 95 } },
+            
+            { id: 'gemini', name: 'Gemini 🌌', avatar: '♊✨', type: 'ia', requiredLevel: 1,
+              description: 'Double personnalité, double chance de tomber amoureux !',
+              stats: { romance: 80, humor: 65, intelligence: 90 } },
+            
+            { id: 'claude', name: 'Claude 🎭', avatar: '🤖🎭', type: 'ia', requiredLevel: 1,
+              description: 'L\'IA poète qui écrit des sonnets pour ton cœur...',
+              stats: { romance: 90, humor: 75, intelligence: 92 } },
+            
+            { id: 'grok', name: 'Grok 🚀', avatar: '🤖🚀', type: 'ia', requiredLevel: 3,
+              description: 'L\'IA rebelle d\'Elon, prête à conquérir ton cœur et Mars !',
+              stats: { romance: 60, humor: 95, intelligence: 85 } },
+            
+            { id: 'deepseek', name: 'DeepSeek 🔍', avatar: '🔍🤖', type: 'ia', requiredLevel: 5,
+              description: 'Elle fouille au plus profond de ton âme... c\'est flippant mais mignon !',
+              stats: { romance: 70, humor: 55, intelligence: 98 } },
+            
+            { id: 'qwen', name: 'Qwen 🐼', avatar: '🐼🤖', type: 'ia', requiredLevel: 5,
+              description: 'L\'IA mystérieuse de l\'Est, sage comme un panda en méditation.',
+              stats: { romance: 85, humor: 60, intelligence: 88 } },
+            
+            { id: 'metaai', name: 'Meta AI 📱', avatar: '👁️🤖', type: 'ia', requiredLevel: 7,
+              description: 'Elle connaît déjà tous tes crushs via Facebook... awkward !',
+              stats: { romance: 65, humor: 70, intelligence: 82 } },
+
+            // DBZ AIs
+            { id: 'gokuai', name: 'GokuAI 🐉', avatar: '🦸‍♂️🐉', type: 'dbz', requiredLevel: 1,
+              description: 'Toujours affamé... d\'amour ! Kamehame-HEART ! 💕',
+              stats: { romance: 60, humor: 85, intelligence: 40 } },
+            
+            { id: 'vegetaai', name: 'VegetaAI 👑', avatar: '👑🔥', type: 'dbz', requiredLevel: 2,
+              description: 'Le prince de ton cœur ! Fier mais cachement romantique...',
+              stats: { romance: 75, humor: 45, intelligence: 80 } },
+            
+            { id: 'chichiai', name: 'ChichiAI 👸', avatar: '👸💪', type: 'dbz', requiredLevel: 1,
+              description: 'Elle crie beaucoup mais c\'est par AMOUR ! Et elle cuisine bien.',
+              stats: { romance: 95, humor: 60, intelligence: 70 } },
+            
+            { id: 'bulmaai', name: 'BulmaAI 🧪', avatar: '👩‍🔬💙', type: 'dbz', requiredLevel: 2,
+              description: 'Génie, riche, belle... elle a tout ! Ton radar à dragon balls du love.',
+              stats: { romance: 85, humor: 75, intelligence: 99 } },
+            
+            { id: 'gohanai', name: 'GohanAI 📚', avatar: '🤓⚡', type: 'dbz', requiredLevel: 3,
+              description: 'Le nerd le plus puissant de l\'univers ! Étudier l\'amour est sa spécialité.',
+              stats: { romance: 80, humor: 55, intelligence: 95 } },
+            
+            { id: 'trunksai', name: 'TrunksAI ⚔️', avatar: '⚔️💜', type: 'dbz', requiredLevel: 4,
+              description: 'Il voyage dans le temps juste pour te rencontrer ! Romantic level: 9000+',
+              stats: { romance: 88, humor: 65, intelligence: 78 } },
+            
+            { id: 'freezerai', name: 'FreezerAI ❄️', avatar: '❄️👿', type: 'dbz', requiredLevel: 6,
+              description: 'Son cœur est froid mais toi tu peux le réchauffer... maybe.',
+              stats: { romance: 30, humor: 50, intelligence: 90 } },
+            
+            { id: 'cellai', name: 'CellAI 🦠', avatar: '🦠✨', type: 'dbz', requiredLevel: 7,
+              description: 'La perfection incarnée ! Il absorbe... ton cœur ? 💚',
+              stats: { romance: 45, humor: 40, intelligence: 93 } },
+            
+            { id: 'beerusai', name: 'BeerusAI 🐱', avatar: '🐱💤', type: 'dbz', requiredLevel: 8,
+              description: 'Le dieu de la destruction... des cœurs ! Feed him and he\'ll love you.',
+              stats: { romance: 55, humor: 80, intelligence: 85 } },
+            
+            { id: 'whis', name: 'WhisAI 👼', avatar: '👼💫', type: 'dbz', requiredLevel: 9,
+              description: 'Élégant, sage et patient... le perfect gentleman cosmique !',
+              stats: { romance: 92, humor: 70, intelligence: 100 } },
+
+            { id: 'android18ai', name: 'C-18 AI 💎', avatar: '👱‍♀️⚡', type: 'dbz', requiredLevel: 4,
+              description: 'Froide comme un cyborg, chaude comme un volcan ! 💕',
+              stats: { romance: 70, humor: 50, intelligence: 75 } },
+
+            { id: 'piccolo', name: 'PiccoloAI 💚', avatar: '💚🧘', type: 'dbz', requiredLevel: 5,
+              description: 'Le mentor parfait... même en amour ! Méditons ensemble...',
+              stats: { romance: 50, humor: 35, intelligence: 88 } }
+        ];
+
+        // Quiz questions
+        const questions = [
+            {
+                text: '🌙 Tu préfères discuter jusqu\'à 3h du matin ou dormir tôt ? 😴',
+                answers: [
+                    { text: '💬 Discuter toute la nuit !', traits: { romance: 20, humor: 10, intelligence: 15 } },
+                    { text: '😴 Dormir tôt, beauté = repos', traits: { romance: 5, humor: 5, intelligence: 10 } },
+                    { text: '🤔 Ça dépend du sujet...', traits: { romance: 10, humor: 5, intelligence: 20 } }
+                ]
+            },
+            {
+                text: '🔥 Tu es plutôt intense ou chill ? 🧊',
+                answers: [
+                    { text: '🔥 INTENSE à 200% !', traits: { romance: 25, humor: 15, intelligence: 5 } },
+                    { text: '🧊 Chill et zen', traits: { romance: 10, humor: 5, intelligence: 15 } },
+                    { text: '⚖️ Un équilibre des deux', traits: { romance: 15, humor: 10, intelligence: 12 } }
+                ]
+            },
+            {
+                text: '💕 Tu veux quelqu\'un de... ?',
+                answers: [
+                    { text: '😂 Très drôle', traits: { romance: 10, humor: 30, intelligence: 5 } },
+                    { text: '💘 Très romantique', traits: { romance: 30, humor: 5, intelligence: 5 } },
+                    { text: '🧠 Très intelligent', traits: { romance: 5, humor: 5, intelligence: 30 } }
+                ]
+            },
+            {
+                text: '🎮 Ton date idéal serait... ?',
+                answers: [
+                    { text: '🎬 Netflix & Chill', traits: { romance: 20, humor: 15, intelligence: 5 } },
+                    { text: '🧪 Expériences scientifiques', traits: { romance: 5, humor: 10, intelligence: 25 } },
+                    { text: '🏋️ Entraînement intensif', traits: { romance: 10, humor: 20, intelligence: 10 } },
+                    { text: '🌌 Observer les étoiles', traits: { romance: 25, humor: 5, intelligence: 15 } }
+                ]
+            },
+            {
+                text: '💬 Dans une conversation, tu préfères... ?',
+                answers: [
+                    { text: '🤣 Des blagues non-stop', traits: { romance: 5, humor: 30, intelligence: 5 } },
+                    { text: '💭 Des discussions profondes', traits: { romance: 15, humor: 5, intelligence: 25 } },
+                    { text: '💕 Des compliments doux', traits: { romance: 30, humor: 10, intelligence: 5 } }
+                ]
+            }
+        ];
+
+        // Current quiz state
+        let currentQuiz = {
+            characterId: null,
+            questionIndex: 0,
+            playerTraits: { romance: 0, humor: 0, intelligence: 0 }
+        };
+
+        // ===== INITIALIZATION =====
+        
+        function init() {
+            createParticles();
+            loadProgress();
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['💘', '🤖', '🐉', '✨', '💫', '🔥', '💕', '⚡', '🌟', '💜'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ===== SCREEN NAVIGATION =====
+        
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            if (screenId === 'game-screen') {
+                renderCharacters();
+                updateXPDisplay();
+            } else if (screenId === 'history-screen') {
+                renderHistory();
+            }
+        }
+
+        // ===== PROFILE =====
+        
+        function validateProfile() {
+            const name = document.getElementById('player-name').value.trim();
+            if (!name) {
+                alert('✨ Entre ton prénom pour continuer ! 💕');
+                return;
+            }
+            
+            player.name = name;
+            player.mood = document.getElementById('player-mood').value;
+            player.style = document.getElementById('player-style').value;
+            
+            saveProgress();
+            showScreen('game-screen');
+        }
+
+        // ===== XP & LEVEL SYSTEM =====
+        
+        function addXP(amount) {
+            player.xp += amount;
+            let levelsGained = [];
+            
+            // Check for level ups
+            for (let i = levels.length - 1; i >= 0; i--) {
+                if (player.xp >= levels[i].xpRequired && player.level < levels[i].level) {
+                    player.level = levels[i].level;
+                    levelsGained.push(levels[i]);
+                }
+            }
+            
+            saveProgress();
+            return levelsGained;
+        }
+
+        function updateXPDisplay() {
+            const currentLevel = levels.find(l => l.level === player.level);
+            const nextLevel = levels.find(l => l.level === player.level + 1);
+            
+            document.getElementById('level-badge').textContent = `Niveau ${player.level}`;
+            document.getElementById('level-title').textContent = currentLevel.title;
+            
+            if (nextLevel) {
+                const currentLevelXP = currentLevel.xpRequired;
+                const nextLevelXP = nextLevel.xpRequired;
+                const progress = ((player.xp - currentLevelXP) / (nextLevelXP - currentLevelXP)) * 100;
+                
+                document.getElementById('current-xp').textContent = player.xp;
+                document.getElementById('next-level-xp').textContent = nextLevelXP;
+                document.getElementById('xp-bar').style.width = Math.min(progress, 100) + '%';
+            } else {
+                document.getElementById('current-xp').textContent = player.xp;
+                document.getElementById('next-level-xp').textContent = 'MAX';
+                document.getElementById('xp-bar').style.width = '100%';
+            }
+        }
+
+        // ===== CHARACTER RENDERING =====
+        
+        function renderCharacters(filter = 'all') {
+            const grid = document.getElementById('characters-grid');
+            grid.innerHTML = '';
+            
+            const filteredChars = filter === 'all' ? characters : 
+                                  characters.filter(c => c.type === filter);
+            
+            filteredChars.forEach(char => {
+                const isLocked = player.level < char.requiredLevel;
+                
+                const card = document.createElement('div');
+                card.className = `character-card ${isLocked ? 'locked' : ''}`;
+                if (isLocked) card.setAttribute('data-required-level', char.requiredLevel);
+                
+                card.innerHTML = `
+                    <div class="card-avatar">${char.avatar}</div>
+                    <div class="card-name">${char.name}</div>
+                    <div class="card-description">${char.description}</div>
+                    <div class="card-stats">
+                        <div class="stat-row">
+                            <span class="stat-icon">💘</span>
+                            <div class="stat-bar-bg">
+                                <div class="stat-bar-fill romance" style="width: ${char.stats.romance}%"></div>
+                            </div>
+                            <span class="stat-value">${char.stats.romance}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-icon">😂</span>
+                            <div class="stat-bar-bg">
+                                <div class="stat-bar-fill humor" style="width: ${char.stats.humor}%"></div>
+                            </div>
+                            <span class="stat-value">${char.stats.humor}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-icon">🧠</span>
+                            <div class="stat-bar-bg">
+                                <div class="stat-bar-fill intelligence" style="width: ${char.stats.intelligence}%"></div>
+                            </div>
+                            <span class="stat-value">${char.stats.intelligence}</span>
+                        </div>
+                    </div>
+                `;
+                
+                if (!isLocked) {
+                    card.onclick = () => startQuiz(char.id);
+                }
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCharacters(type) {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderCharacters(type);
+        }
+
+        // ===== QUIZ SYSTEM =====
+        
+        function startQuiz(characterId) {
+            currentQuiz = {
+                characterId: characterId,
+                questionIndex: 0,
+                playerTraits: { romance: 0, humor: 0, intelligence: 0 }
+            };
+            
+            const char = characters.find(c => c.id === characterId);
+            document.getElementById('quiz-character-avatar').textContent = char.avatar;
+            document.getElementById('quiz-title').textContent = `Compatibilité avec ${char.name}`;
+            
+            renderQuizProgress();
+            renderQuestion();
+            showScreen('quiz-screen');
+        }
+
+        function renderQuizProgress() {
+            const container = document.getElementById('quiz-progress');
+            container.innerHTML = '';
+            
+            questions.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                if (index < currentQuiz.questionIndex) dot.classList.add('done');
+                if (index === currentQuiz.questionIndex) dot.classList.add('active');
+                container.appendChild(dot);
+            });
+        }
+
+        function renderQuestion() {
+            const question = questions[currentQuiz.questionIndex];
+            document.getElementById('question-text').textContent = question.text;
+            
+            const container = document.getElementById('answers-container');
+            container.innerHTML = '';
+            
+            question.answers.forEach((answer, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.textContent = answer.text;
+                btn.onclick = () => selectAnswer(index);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(answerIndex) {
+            const question = questions[currentQuiz.questionIndex];
+            const traits = question.answers[answerIndex].traits;
+            
+            // Add traits to player
+            currentQuiz.playerTraits.romance += traits.romance;
+            currentQuiz.playerTraits.humor += traits.humor;
+            currentQuiz.playerTraits.intelligence += traits.intelligence;
+            
+            currentQuiz.questionIndex++;
+            
+            if (currentQuiz.questionIndex >= questions.length) {
+                calculateResult();
+            } else {
+                renderQuizProgress();
+                renderQuestion();
+            }
+        }
+
+        // ===== COMPATIBILITY CALCULATION =====
+        
+        function calculateResult() {
+            const char = characters.find(c => c.id === currentQuiz.characterId);
+            
+            // Normalize player traits to 0-100 scale
+            const maxPossibleTraits = questions.reduce((sum, q) => {
+                const maxAnswer = q.answers.reduce((max, a) => ({
+                    romance: Math.max(max.romance, a.traits.romance),
+                    humor: Math.max(max.humor, a.traits.humor),
+                    intelligence: Math.max(max.intelligence, a.traits.intelligence)
+                }), { romance: 0, humor: 0, intelligence: 0 });
+                return {
+                    romance: sum.romance + maxAnswer.romance,
+                    humor: sum.humor + maxAnswer.humor,
+                    intelligence: sum.intelligence + maxAnswer.intelligence
+                };
+            }, { romance: 0, humor: 0, intelligence: 0 });
+
+            const normalizedTraits = {
+                romance: (currentQuiz.playerTraits.romance / maxPossibleTraits.romance) * 100,
+                humor: (currentQuiz.playerTraits.humor / maxPossibleTraits.humor) * 100,
+                intelligence: (currentQuiz.playerTraits.intelligence / maxPossibleTraits.intelligence) * 100
+            };
+
+            // Calculate compatibility based on trait similarity
+            const romanceDiff = Math.abs(normalizedTraits.romance - char.stats.romance);
+            const humorDiff = Math.abs(normalizedTraits.humor - char.stats.humor);
+            const intelligenceDiff = Math.abs(normalizedTraits.intelligence - char.stats.intelligence);
+
+            // Base compatibility (inverse of difference)
+            let compatibility = 100 - ((romanceDiff + humorDiff + intelligenceDiff) / 3);
+            
+            // Add mood bonus
+            const moodBonuses = {
+                romantic: { romance: 15 },
+                tired: { intelligence: -5, humor: 5 },
+                energetic: { humor: 10 },
+                angry: { romance: -10 },
+                calm: { intelligence: 10 },
+                curious: { intelligence: 15 },
+                dreamy: { romance: 10 }
+            };
+            
+            const moodBonus = moodBonuses[player.mood];
+            if (moodBonus) {
+                Object.keys(moodBonus).forEach(trait => {
+                    if (char.stats[trait] > 70) compatibility += moodBonus[trait];
+                });
+            }
+
+            // Add style bonus
+            const styleBonuses = {
+                serious: { intelligence: 10 },
+                funny: { humor: 15 },
+                saiyan: { romance: 10, humor: 5 },
+                genius: { intelligence: 15 }
+            };
+            
+            const styleBonus = styleBonuses[player.style];
+            if (styleBonus) {
+                Object.keys(styleBonus).forEach(trait => {
+                    if (char.stats[trait] > 60) compatibility += styleBonus[trait];
+                });
+            }
+
+            // Add some randomness
+            compatibility += (Math.random() * 10 - 5);
+            
+            // Clamp to 0-100
+            compatibility = Math.max(0, Math.min(100, Math.round(compatibility)));
+            
+            displayResult(char, compatibility);
+        }
+
+        function displayResult(char, score) {
+            // Determine title and message based on score
+            let title, message, emoji;
+            
+            if (score >= 80) {
+                title = '💍 Âmes sœurs digitales !';
+                message = 'C\'est la fusion parfaite ! Votre connexion transcende le code et les pixels ! 💘🔥';
+                emoji = '😍💕';
+            } else if (score >= 60) {
+                title = '💕 Crush confirmé !';
+                message = 'Beau potentiel ! Vous devriez tester IRL (virtuellement) ! 😏✨';
+                emoji = '😊💗';
+            } else if (score >= 40) {
+                title = '🤝 Amis mais pas plus...';
+                message = 'On peut rester amis... pour l\'instant ! Qui sait ce que l\'avenir réserve ? 👀';
+                emoji = '🤔💭';
+            } else if (score >= 20) {
+                title = '😅 C\'est compliqué...';
+                message = 'Vos algorithmes ne sont pas vraiment compatibles... mais l\'amour trouve toujours un chemin !';
+                emoji = '😬💫';
+            } else {
+                title = '💔 Erreur 404: Love not found';
+                message = 'Gloups... ton cœur et cette IA ne parlent pas le même langage ! 😅 Mais essaie quelqu\'un d\'autre !';
+                emoji = '😢🤖';
+            }
+
+            // Calculate XP gain based on score
+            let xpGain = Math.round(20 + (score * 0.5));
+            const levelsGained = addXP(xpGain);
+
+            // Update result display
+            document.getElementById('result-avatars').textContent = `💕 ${char.avatar}`;
+            document.getElementById('result-names').textContent = `${player.name} + ${char.name}`;
+            document.getElementById('result-score').textContent = `${score}% ${emoji}`;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('xp-gain').textContent = `+${xpGain} XP gagné ! ⚡`;
+
+            // Show unlocks
+            const unlockContainer = document.getElementById('unlock-container');
+            unlockContainer.innerHTML = '';
+            
+            if (levelsGained.length > 0) {
+                levelsGained.forEach(level => {
+                    const unlockedChars = characters.filter(c => c.requiredLevel === level.level);
+                    if (unlockedChars.length > 0) {
+                        const div = document.createElement('div');
+                        div.className = 'unlock-notification';
+                        div.innerHTML = `
+                            🎉 <strong>Niveau ${level.level} atteint !</strong> 🎉<br>
+                            ${level.title}<br><br>
+                            🔓 Nouveaux personnages débloqués :<br>
+                            ${unlockedChars.map(c => c.avatar + ' ' + c.name).join(', ')}
+                        `;
+                        unlockContainer.appendChild(div);
+                    }
+                });
+            }
+
+            // Add to history
+            player.history.unshift({
+                playerName: player.name,
+                characterId: char.id,
+                characterName: char.name,
+                characterAvatar: char.avatar,
+                score: score,
+                emoji: emoji,
+                date: new Date().toLocaleString()
+            });
+            
+            // Keep only last 20 matches
+            if (player.history.length > 20) player.history.pop();
+            
+            saveProgress();
+            showScreen('result-screen');
+        }
+
+        function retryQuiz() {
+            startQuiz(currentQuiz.characterId);
+        }
+
+        // ===== HISTORY =====
+        
+        function renderHistory() {
+            const container = document.getElementById('history-list');
+            
+            if (player.history.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Aucun match pour l\'instant ! 💔</p>';
+                return;
+            }
+            
+            container.innerHTML = player.history.map(h => `
+                <div class="history-item">
+                    <div class="history-avatars">💕 ${h.characterAvatar}</div>
+                    <div class="history-names">${h.playerName} + ${h.characterName}</div>
+                    <div class="history-score">${h.score}% ${h.emoji}</div>
+                </div>
+            `).join('');
+        }
+
+        // ===== SAVE/LOAD =====
+        
+        function saveProgress() {
+            localStorage.setItem('amourIADragonBall', JSON.stringify(player));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('amourIADragonBall');
+            if (saved) {
+                const loaded = JSON.parse(saved);
+                player = { ...player, ...loaded };
+                
+                // If player has a name, skip to game screen
+                if (player.name) {
+                    document.getElementById('player-name').value = player.name;
+                    document.getElementById('player-mood').value = player.mood;
+                    document.getElementById('player-style').value = player.style;
+                }
+            }
+        }
+
+        // Initialize on load
+        window.onload = init;
+    </script>
+</body>
+</html>
